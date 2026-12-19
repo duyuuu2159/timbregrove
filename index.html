@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101619">
+  <title>TimbreGrove — Foley studio</title>
+  <link rel="stylesheet" href="src/studio.css">
+</head>
+<body>
+  <header class="mast">
+    <div class="wordmark">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><path fill="currentColor" d="M1 17h4v9H1zm7-5h4v19H8zm7-8h4v32h-4zm7 6h4v21h-4zm7-3h4v21h-4zm7 9h4v8h-4z"/></svg>
+      TimbreGrove
+    </div>
+    <nav>
+      <button id="language" class="quiet" lang="zh-CN">中文</button>
+      <button class="icon wide-only" data-open="guide" data-tip="guide" data-icon="question"></button>
+      <span class="divider wide-only"></span>
+      <button class="quiet wide-only" data-action="open"><i data-icon="open"></i><span data-t="open"></span></button>
+      <button class="quiet wide-only" data-action="save"><i data-icon="save"></i><span data-t="save"></span></button>
+      <button class="icon small-only" data-open="project" data-tip="project" data-icon="menu"></button>
+      <div class="split">
+        <button id="wav" class="primary wide-only" data-action="wav"><i data-icon="download"></i><span data-t="wav"></span></button>
+        <button class="primary" id="more" data-tip="exports" data-open="exports">
+          <span class="small-only" data-t="export"></span><i data-icon="down"></i>
+        </button>
+      </div>
+      <input type="file" id="import" accept=".json,application/json" hidden>
+    </nav>
+  </header>
+
+  <div class="veil" hidden></div>
+  <aside id="library" aria-labelledby="lib-title">
+    <div class="lib-head">
+      <div class="row">
+        <h2 id="lib-title" data-t="library"></h2>
+        <button class="icon drawer-only" data-tip="close" data-icon="close" id="close-library"></button>
+      </div>
+      <label class="search">
+        <i data-icon="search"></i>
+        <input type="search" id="search" maxlength="80" autocomplete="off">
+      </label>
+      <div class="row">
+        <label class="select-wrap">
+          <select id="group" data-tip="collection"></select><i data-icon="down"></i>
+        </label>
+        <button class="bordered icon" id="favorites" data-tip="favorites" data-icon="heart" aria-pressed="false"></button>
+      </div>
+    </div>
+    <div class="presets" id="presets"></div>
+  </aside>
+
+  <main>
+    <button id="browse" class="quiet drawer-only"><i data-icon="library"></i><span data-t="library"></span><i data-icon="next"></i></button>
+    <section class="deck" aria-labelledby="title">
+      <div class="scene">
+        <img id="landscape" alt="" width="620" height="156">
+        <div class="sound-name">
+          <div class="row">
+            <h1 id="title"></h1>
+            <button class="icon" data-open="rename" data-tip="rename" data-icon="edit"></button>
+          </div>
+          <p id="subtitle"></p>
+        </div>
+        <div class="timeline">
+          <canvas id="wave" aria-hidden="true"></canvas>
+          <div id="head" hidden></div>
+          <input id="seek" type="range" min="0" max="1000" step="1" value="0" data-tip="seek">
+          <div id="ruler" aria-hidden="true"></div>
+        </div>
+      </div>
+      <div class="transport">
+        <div class="row player">
+          <button class="primary" data-tip="play" id="play" data-icon="play"></button>
+          <button class="icon" id="loop" data-tip="loop" data-icon="loop" aria-pressed="false"></button>
+          <div class="time"><span id="elapsed">0.00</span> / <span id="duration"></span> s</div>
+          <div class="row monitor">
+            <button class="icon" id="mute" data-icon="speaker" data-tip="mute" aria-pressed="false"></button>
+            <input type="range" class="slider" min="0" max="100" value="55" id="volume" data-tip="monitor">
+          </div>
+        </div>
+        <div class="row variations">
+          <div class="seed-field">
+            <label for="seed" data-t="seed"></label>
+            <input type="text" inputmode="numeric" pattern="[0-9]+" maxlength="10" id="seed" autocomplete="off">
+          </div>
+          <button id="vary" class="bordered"><i data-icon="shuffle"></i><span data-t="vary"></span></button>
+        </div>
+      </div>
+    </section>
+
+    <div class="row layers-head">
+      <h2 data-t="layers"></h2>
+      <div class="row actions">
+        <button class="icon" id="undo" data-tip="undo" data-icon="undo"></button>
+        <button class="icon" id="redo" data-tip="redo" data-icon="redo"></button>
+        <button class="icon" id="reset" data-tip="reset" data-icon="reset"></button>
+        <span class="divider"></span>
+        <button class="quiet" id="add"><i data-icon="plus"></i><span data-t="add"></span></button>
+      </div>
+    </div>
+    <div id="layers"></div>
+    <div class="editors">
+      <section class="panel source" aria-labelledby="source-title">
+        <div class="row">
+          <h3 id="source-title" data-t="source"></h3>
+          <label class="select-wrap">
+            <span id="voice-icon"></span>
+            <select id="voice" data-tip="source"></select><i data-icon="down"></i>
+          </label>
+        </div>
+        <div class="knobs" id="knobs"></div>
+      </section>
+      <section class="panel envelope" aria-labelledby="env-title">
+        <div class="row">
+          <h3 id="env-title" data-t="envelope"></h3>
+          <span class="readout" id="env-length"></span>
+        </div>
+        <canvas id="curve" data-tip="drag" aria-describedby="env-title"></canvas>
+        <div id="timing"></div>
+      </section>
+    </div>
+    <footer>
+      <span class="row"><i data-icon="sound"></i><span data-t="format"></span></span>
+      <span id="peak"></span>
+    </footer>
+  </main>
+
+  <dialog id="exports" aria-labelledby="exports-title">
+    <div class="row"><h2 id="exports-title" data-t="exports"></h2><button class="icon" data-close data-tip="close" data-icon="close"></button></div>
+    <p data-t="format"></p>
+    <button class="primary full" data-action="wav"><i data-icon="download"></i><span data-t="wav"></span></button>
+    <hr>
+    <h3 data-t="pack"></h3>
+    <p data-t="packHelp"></p>
+    <div class="row">
+      <label for="count" data-t="takes"></label>
+      <input id="count" type="number" required min="2" max="12" value="4">
+    </div>
+    <button class="bordered full" id="zip"><i data-icon="box"></i><span data-t="zip"></span></button>
+    <p id="progress" role="status" hidden></p>
+  </dialog>
+  <dialog id="guide" aria-labelledby="guide-title">
+    <div class="row"><h2 id="guide-title" data-t="guide"></h2><button class="icon" data-close data-tip="close" data-icon="close"></button></div>
+    <h3 data-t="library"></h3><p data-t="guideLibrary"></p>
+    <h3 data-t="source"></h3><p data-t="guideSource"></p>
+    <h3 data-t="envelope"></h3><p data-t="guideEnvelope"></p>
+    <h3 data-t="exports"></h3><p data-t="guideExport"></p>
+    <hr><p data-t="keys"></p>
+  </dialog>
+  <dialog id="project" aria-labelledby="project-title">
+    <div class="row"><h2 id="project-title" data-t="project"></h2><button class="icon" data-close data-icon="close" data-tip="close"></button></div>
+    <button class="quiet full" data-action="open"><i data-icon="open"></i><span data-t="open"></span></button>
+    <button class="quiet full" data-action="save"><i data-icon="save"></i><span data-t="save"></span></button>
+    <button class="quiet full" data-open="guide"><i data-icon="question"></i><span data-t="guide"></span></button>
+  </dialog>
+  <dialog id="rename" aria-labelledby="rename-title">
+    <div class="row"><h2 id="rename-title" data-t="rename"></h2><button class="icon" data-close data-icon="close" data-tip="close"></button></div>
+    <form id="name-form">
+      <input id="name" data-tip="rename" maxlength="40" required autocomplete="off">
+      <button type="submit" class="primary full" data-t="done"></button>
+    </form>
+  </dialog>
+  <dialog id="layer-dialog" aria-labelledby="layer-title">
+    <div class="row"><h2 id="layer-title" data-t="layerOptions"></h2><button class="icon" data-close data-icon="close" data-tip="close"></button></div>
+    <form id="layer-form">
+      <input id="layer-name" maxlength="40" data-tip="layerName" required autocomplete="off">
+      <div class="row layer-switch">
+        <label><input type="checkbox" id="layer-mute"><span data-t="muteLayer"></span></label>
+        <label><input type="checkbox" id="layer-solo"><span data-t="solo"></span></label>
+      </div>
+      <button type="submit" class="primary full" data-t="done"></button>
+    </form>
+    <hr>
+    <div class="row">
+      <button class="quiet" id="duplicate"><i data-icon="copy"></i><span data-t="duplicate"></span></button>
+      <button class="quiet danger" id="delete"><i data-icon="trash"></i><span data-t="remove"></span></button>
+    </div>
+  </dialog>
+  <output id="notice" role="status" hidden></output>
+  <script src="src/engine.js"></script>
+  <script src="src/presets.js"></script>
+  <script src="src/pack.js"></script>
+  <script src="src/ui.js"></script>
+  <script src="src/visuals.js"></script>
+  <script src="src/player.js"></script>
+  <script src="src/studio.js"></script>
+</body>
+</html>

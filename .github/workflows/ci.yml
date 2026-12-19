@@ -1,0 +1,27 @@
+name: Studio checks
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  audio:
+    strategy:
+      matrix:
+        node: [20, 22, 24]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+      - name: Engine, codecs, CLI and standalone packaging
+        run: npm test
+      - name: Exercise the shipping path
+        run: |
+          node tools/inline.cjs "$RUNNER_TEMP/TimbreGrove.html"
+          node tools/cli.cjs render examples/firefly-hollow.json "$RUNNER_TEMP/forest.wav"
+          node tools/cli.cjs pack seed-found "$RUNNER_TEMP/signals.zip" --count 5
+          python3 tools/check-audio.py "$RUNNER_TEMP/forest.wav" "$RUNNER_TEMP/signals.zip" examples/seed-found.wav
