@@ -99,7 +99,14 @@ const UI = (() => {
   const write = (key, value) => {
     try { localStorage.setItem('tg.' + key, value); } catch { /* File storage may be disabled. */ }
   };
-  let lang = read('lang') === 'zh' ? 1 : 0;
+  const linkedLocale = globalThis.location?.search && new URLSearchParams(location.search).get('lang')?.toLowerCase();
+  const linkedLanguage = ['zh', 'zh-cn', 'zh-hans'].includes(linkedLocale) ? 'zh'
+    : linkedLocale === 'en' ? 'en' : null;
+  const savedLang = linkedLanguage ?? read('lang');
+  let lang;
+  if (savedLang === 'zh') lang = 1;
+  else if (savedLang === 'en') lang = 0;
+  else lang = /^zh(?:-|$)/i.test(navigator.language || '') ? 1 : 0;
   const t = key => words[key][lang];
   const label = item => lang ? item.nameZh : item.name;
   const group = index => GroveBank.groups[index][lang];

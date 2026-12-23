@@ -6,9 +6,11 @@
 
 ![TimbreGrove editing Firefly Hollow](docs/cover.png)
 
+**Language links.** Open `timbregrove.html?lang=zh-CN` or append `?lang=en` to the editor URL to choose the initial UI language. Without a recognised value the usual default applies. The language switch stays available.
+
 ## Start in the browser
 
-Download and unpack the repository, then **double-click `index.html`** in a modern browser. Keep `src/` and `art/` beside it. No server, installation, accounts, network requests or runtime dependencies. The language switch is in the top bar; on small screens the library opens as a drawer and project actions are in the menu.
+Download and unpack the repository, then **double-click `index.html`** in a modern browser. Keep `src/` and `art/` beside it. No server, installation, accounts, network requests or runtime dependencies. First visit follows the browser's preferred language; the top-bar switch is remembered when local storage is available. On small screens the library opens as a drawer and project actions are in the menu.
 
 | Listen | Reopen | Inside |
 | --- | --- | --- |

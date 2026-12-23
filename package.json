@@ -8,7 +8,7 @@
   "main": "src/engine.js",
   "bin": { "timbregrove": "tools/cli.cjs" },
   "scripts": {
-    "test": "node --test tests/engine.test.cjs tests/release.test.cjs",
+    "test": "node --test tests/engine.test.cjs tests/release.test.cjs tests/ui.test.cjs",
     "qa": "node tests/browser.cjs"
   },
   "files": ["src", "art", "tools", "index.html", "docs", "examples", "tests", "README.zh-CN.md"]
