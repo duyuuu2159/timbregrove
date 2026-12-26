@@ -1,3 +1,5 @@
+> **维护地址已变更。** [查看新版源码和文档](https://github.com/duyuuu2159/duyu-offline/blob/main/apps/timbregrove/README.zh-CN.md) · 本仓库保留原有版本与提交记录。
+
 # TimbreGrove · 拟音工坊
 
 **做出声音，也留下配方。** 这是一个离线的拟音与游戏音效编辑器。可以做松针上的脚步、继电器的咔嗒声，也可以叠出一片夜晚的森林。声音由参数合成，不依赖录音素材；每个预设都配有原创像素景观。

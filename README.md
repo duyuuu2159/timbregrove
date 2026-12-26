@@ -1,3 +1,5 @@
+> **Development has moved.** [Open the maintained project](https://github.com/duyuuu2159/duyu-offline/tree/main/apps/timbregrove). This repository preserves the original versions and history.
+
 # TimbreGrove
 
 **Make a sound, keep the recipe.** TimbreGrove is a small offline foley and game sound studio. Design a footstep, a mechanical latch or a forest at night, then export a stereo WAV or a pack of related takes. The pictures are original pixel landscapes. The sounds are synthesized from parameters, not recordings.
